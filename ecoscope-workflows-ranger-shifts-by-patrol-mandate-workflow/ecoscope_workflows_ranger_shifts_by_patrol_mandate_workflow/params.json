@@ -1,0 +1,282 @@
+{
+  "properties": {
+    "workflow_details": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Workflow Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Workflow Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object",
+      "description": "Add information that will help to differentiate this workflow from another.",
+      "title": "Workflow Details"
+    },
+    "er_client_name": {
+      "additionalProperties": false,
+      "properties": {
+        "data_source": {
+          "$ref": "#/$defs/EarthRangerConnection",
+          "description": "Select one of your configured data sources.",
+          "title": ""
+        }
+      },
+      "required": [
+        "data_source"
+      ],
+      "type": "object",
+      "title": "Data Source"
+    },
+    "time_range": {
+      "additionalProperties": false,
+      "properties": {
+        "since": {
+          "description": "The start time",
+          "format": "date-time",
+          "title": "Since",
+          "type": "string"
+        },
+        "until": {
+          "description": "The end time",
+          "format": "date-time",
+          "title": "Until",
+          "type": "string"
+        },
+        "timezone": {
+          "$ref": "#/$defs/TimezoneInfo",
+          "default": null,
+          "title": "Timezone"
+        }
+      },
+      "required": [
+        "since",
+        "until"
+      ],
+      "type": "object",
+      "description": "Choose the period of time to analyze.",
+      "title": "Time Range"
+    },
+    "er_patrol_params": {
+      "additionalProperties": false,
+      "properties": {
+        "patrol_types": {
+          "description": "Specify the patrol type(s) to analyze (optional). Leave empty to analyze all patrol types.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Patrol Types",
+          "type": "array"
+        },
+        "status": {
+          "default": [
+            "done"
+          ],
+          "description": "Choose to analyze patrols with a certain status. If left empty, patrols of all status will be analyzed",
+          "ecoscope:advanced": true,
+          "items": {
+            "type": "string",
+            "oneOf": [
+              {
+                "const": "active",
+                "title": "Active"
+              },
+              {
+                "const": "overdue",
+                "title": "Overdue"
+              },
+              {
+                "const": "done",
+                "title": "Done"
+              },
+              {
+                "const": "cancelled",
+                "title": "Cancelled"
+              }
+            ]
+          },
+          "title": "Patrol Status",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "patrol_types"
+      ],
+      "type": "object",
+      "title": "Patrol Params"
+    },
+    "legs_purpose": {
+      "additionalProperties": false,
+      "properties": {
+        "field_name_options": {
+          "description": "A list of field name options to extract the value from. The first field name that is found will be used.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Field Name Options",
+          "type": "array"
+        }
+      },
+      "required": [
+        "field_name_options"
+      ],
+      "type": "object",
+      "title": "Extract Patrol Purpose"
+    },
+    "shift_counts": {
+      "additionalProperties": false,
+      "properties": {
+        "categories": {
+          "description": "Categories to count, one output column each, e.g. Night and Joint.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "timezone": {
+          "default": "Africa/Nairobi",
+          "description": "Time zone the shifts and the night window are read in.",
+          "title": "Timezone",
+          "type": "string"
+        },
+        "person_label": {
+          "default": "Ranger",
+          "ecoscope:advanced": true,
+          "title": "Name Column Title",
+          "type": "string"
+        },
+        "people_id_column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional column with a list of IDs, in the same order as the names. When set, people are matched by ID and the name is only displayed, so two people with the same name stay apart and a renamed person stays one.",
+          "ecoscope:advanced": true,
+          "title": "People ID Column"
+        },
+        "apply_time_window": {
+          "default": true,
+          "description": "Count a leg only when it starts inside the time window below.",
+          "ecoscope:advanced": true,
+          "title": "Limit To Time Window",
+          "type": "boolean"
+        },
+        "window_start": {
+          "default": "20:00",
+          "ecoscope:advanced": true,
+          "title": "Window Start (HH:MM)",
+          "type": "string"
+        },
+        "window_end": {
+          "default": "05:00",
+          "ecoscope:advanced": true,
+          "title": "Window End (HH:MM)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "categories"
+      ],
+      "type": "object",
+      "title": "Count Shifts by Patrol Mandate"
+    }
+  },
+  "$defs": {
+    "EarthRangerConnection": {
+      "properties": {
+        "name": {
+          "title": "Data Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "EarthRangerConnection",
+      "type": "object"
+    },
+    "TimezoneInfo": {
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "tzCode": {
+          "title": "Tzcode",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "utc": {
+          "title": "Utc",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "tzCode",
+        "name",
+        "utc"
+      ],
+      "title": "TimezoneInfo",
+      "type": "object"
+    }
+  },
+  "uiSchema": {
+    "workflow_details": {
+      "ui:order": [
+        "name",
+        "description"
+      ]
+    },
+    "time_range": {
+      "ui:order": [
+        "since",
+        "until",
+        "timezone"
+      ]
+    },
+    "er_patrol_params": {
+      "ui:order": [
+        "patrol_types",
+        "status"
+      ]
+    },
+    "shift_counts": {
+      "ui:order": [
+        "categories",
+        "timezone",
+        "person_label",
+        "people_id_column",
+        "apply_time_window",
+        "window_start",
+        "window_end"
+      ]
+    },
+    "ui:order": [
+      "workflow_details",
+      "er_client_name",
+      "time_range",
+      "er_patrol_params",
+      "legs_purpose",
+      "shift_counts"
+    ]
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,152 @@
+base:
+  name: Base
+  description: >-
+    Mocked IO on synthetic leg fixtures (dev/fixtures/shifts/base), default form values: Night and Joint,
+    window 20:00-05:00, Africa/Nairobi. Expect three rows: Ranger Amani Night 2 / Joint 1 / Total 2,
+    Ranger Baraka 2 / 0 / 2, Ranger Chege 1 / 1 / 2. The Night leg starting 19:30 and the Routine leg
+    are not counted; two Night legs in one night and two Joint legs on one day count once.
+  mock_io: true
+  mock_io_overrides:
+    ecoscope.platform.tasks.io.get_patrols_from_combined_params: dev/fixtures/shifts/base/patrols.parquet
+    ecoscope.platform.tasks.io.get_patrol_segments_from_patrols_df_and_combined_params: dev/fixtures/shifts/base/legs.parquet
+    ecoscope.platform.tasks.io.process_patrol_segments_details: dev/fixtures/shifts/base/legs-resolved.parquet
+  params:
+    workflow_details:
+      name: "Ranger Shifts by Patrol Mandate"
+      description: "Night and joint shifts per ranger."
+    er_client_name:
+      data_source:
+        name: "er_mock"
+    time_range:
+      since: "2026-12-01T00:00:00"
+      until: "2026-12-05T00:00:00"
+      timezone:
+        label: "Africa/Nairobi (UTC+03:00)"
+        tzCode: "Africa/Nairobi"
+        name: "(UTC+03:00) Nairobi"
+        utc: "+03:00"
+    er_patrol_params:
+      patrol_types: []
+    legs_purpose:
+      field_name_options: ["patrol_purpose"]
+    shift_counts:
+      categories: ["Night", "Joint"]
+      timezone: "Africa/Nairobi"
+      person_label: "Ranger"
+      apply_time_window: true
+      window_start: "20:00"
+      window_end: "05:00"
+
+
+night-only:
+  name: Night only
+  description: >-
+    Same fixtures, only Night selected. Expect columns Ranger, Night Shifts, Total Shifts: Ranger Amani 2,
+    Ranger Baraka 2, Ranger Chege 1.
+  mock_io: true
+  mock_io_overrides:
+    ecoscope.platform.tasks.io.get_patrols_from_combined_params: dev/fixtures/shifts/base/patrols.parquet
+    ecoscope.platform.tasks.io.get_patrol_segments_from_patrols_df_and_combined_params: dev/fixtures/shifts/base/legs.parquet
+    ecoscope.platform.tasks.io.process_patrol_segments_details: dev/fixtures/shifts/base/legs-resolved.parquet
+  params:
+    workflow_details:
+      name: "Ranger Shifts by Patrol Mandate"
+      description: "Night shifts only."
+    er_client_name:
+      data_source:
+        name: "er_mock"
+    time_range:
+      since: "2026-12-01T00:00:00"
+      until: "2026-12-05T00:00:00"
+      timezone:
+        label: "Africa/Nairobi (UTC+03:00)"
+        tzCode: "Africa/Nairobi"
+        name: "(UTC+03:00) Nairobi"
+        utc: "+03:00"
+    er_patrol_params:
+      patrol_types: []
+    legs_purpose:
+      field_name_options: ["patrol_purpose"]
+    shift_counts:
+      categories: ["Night"]
+      timezone: "Africa/Nairobi"
+      person_label: "Ranger"
+      apply_time_window: true
+      window_start: "20:00"
+      window_end: "05:00"
+
+
+no-window:
+  name: Night window off
+  description: >-
+    Same fixtures with the night window switched off, so the 19:30 Night leg counts too.
+    Both of Chege's 2 Dec Night legs fall in one night, so the counts do not change:
+    Amani Night 2, Baraka 2, Chege 1.
+  mock_io: true
+  mock_io_overrides:
+    ecoscope.platform.tasks.io.get_patrols_from_combined_params: dev/fixtures/shifts/base/patrols.parquet
+    ecoscope.platform.tasks.io.get_patrol_segments_from_patrols_df_and_combined_params: dev/fixtures/shifts/base/legs.parquet
+    ecoscope.platform.tasks.io.process_patrol_segments_details: dev/fixtures/shifts/base/legs-resolved.parquet
+  params:
+    workflow_details:
+      name: "Ranger Shifts by Patrol Mandate"
+      description: "Window off."
+    er_client_name:
+      data_source:
+        name: "er_mock"
+    time_range:
+      since: "2026-12-01T00:00:00"
+      until: "2026-12-05T00:00:00"
+      timezone:
+        label: "Africa/Nairobi (UTC+03:00)"
+        tzCode: "Africa/Nairobi"
+        name: "(UTC+03:00) Nairobi"
+        utc: "+03:00"
+    er_patrol_params:
+      patrol_types: []
+    legs_purpose:
+      field_name_options: ["patrol_purpose"]
+    shift_counts:
+      categories: ["Night", "Joint"]
+      timezone: "Africa/Nairobi"
+      person_label: "Ranger"
+      apply_time_window: false
+      window_start: "20:00"
+      window_end: "05:00"
+
+
+empty:
+  name: No patrols
+  description: >-
+    Mocked IO returning no patrols: downstream tasks are skipped and the run still completes.
+  mock_io: true
+  mock_io_overrides:
+    ecoscope.platform.tasks.io.get_patrols_from_combined_params: dev/fixtures/shifts/empty/patrols.parquet
+    ecoscope.platform.tasks.io.get_patrol_segments_from_patrols_df_and_combined_params: dev/fixtures/shifts/empty/legs.parquet
+    ecoscope.platform.tasks.io.process_patrol_segments_details: dev/fixtures/shifts/empty/legs-resolved.parquet
+  params:
+    workflow_details:
+      name: "Ranger Shifts by Patrol Mandate"
+      description: "No patrols in range."
+    er_client_name:
+      data_source:
+        name: "er_mock"
+    time_range:
+      since: "2026-12-01T00:00:00"
+      until: "2026-12-05T00:00:00"
+      timezone:
+        label: "Africa/Nairobi (UTC+03:00)"
+        tzCode: "Africa/Nairobi"
+        name: "(UTC+03:00) Nairobi"
+        utc: "+03:00"
+    er_patrol_params:
+      patrol_types: []
+    legs_purpose:
+      field_name_options: ["patrol_purpose"]
+    shift_counts:
+      categories: ["Night", "Joint"]
+      timezone: "Africa/Nairobi"
+      person_label: "Ranger"
+      apply_time_window: true
+      window_start: "20:00"
+      window_end: "05:00"
