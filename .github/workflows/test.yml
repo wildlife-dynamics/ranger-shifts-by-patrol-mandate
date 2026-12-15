@@ -83,6 +83,8 @@ jobs:
           echo "✅ test-cases.yaml validation passed ($TEST_CASE_COUNT test case(s) found)"
 
       - name: Validate VERSION is bumped
+        # Only meaningful on pull requests: after a merge, main already has this version.
+        if: github.event_name == 'pull_request'
         run: |
           WORKFLOW_DIR_NAME=$(echo "${{ needs.discover.outputs.workflow_id }}" | tr '_' '-')
           GENERATED_DIR="ecoscope-workflows-${WORKFLOW_DIR_NAME}-workflow"

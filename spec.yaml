@@ -4,10 +4,12 @@ metadata:
   name: Ranger Shifts by Patrol Mandate Workflow
   description: >-
     Count how many night and joint shifts each ranger worked, from the patrol
-    mandate (patrol purpose) recorded in EarthRanger patrol details. Shifts run
-    noon to noon, a night shift counts when the patrol starts between 20:00 and
-    05:00, and each ranger is counted once per shift however many patrols they
-    joined. Shown as a table and exported as a CSV for bonus reporting.
+    mandate (patrol purpose) recorded in EarthRanger patrol details. A night
+    shift counts when the patrol starts between 20:00 and 05:00 (a start after
+    midnight belongs to the evening before); other patrols count once per
+    calendar day, and day and night work are separate shifts. Each ranger is
+    counted once per shift however many patrols they joined. Shown as a table
+    and exported as a CSV for bonus reporting.
   maintainers:
     - name: Rodney Omukuti
       email: rodney@wildlifedynamics.com
